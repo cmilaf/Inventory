@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="message" class="message"></div>
+
+<main id="app">
+    <form id="productForm" class="inventory-form">
+        <h2>Product Creator</h2>
+
+        <div class="input-group">
+            <label for="code">Product Code</label>
+            <input type="text" id="code" required placeholder="Enter code">
+
+            <label for="name">Name</label>
+            <input type="text" id="name" required placeholder="Product Name">
+
+            <label for="description">Description</label>
+            <input type="text" id="description" required placeholder="Short description">
+
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" required min="1">
+
+            <label for="cost">Cost</label>
+            <input type="number" id="cost" step="0.01" required min="0.01">
+        </div>
+
+        <button type="submit" class="btn">
+            <span>+ Add to Inventory</span>
+        </button>
+    </form>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

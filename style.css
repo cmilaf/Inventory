@@ -1,0 +1,112 @@
+:root {
+    --spring-easing: linear(0, 0.0015 0.4%, 0.0093 1%, 0.0352, 0.0751 3.01%, 0.1377 4.21%, 0.2811 6.42%, 0.7023 12.23%, 0.8275 14.24%, 0.9232, 1.0011, 1.0611, 1.1039 21.46%, 1.1208, 1.1333 23.46%, 1.1428 24.67%, 1.1475, 1.1462, 1.1402, 1.1304, 1.1179 31.68%, 1.0476 38.3%, 1.017 41.71%, 1.0032 43.72%, 0.9935 45.52%, 0.9857, 0.9809 49.53%, 0.9782 52.34%, 0.9793 55.35%, 0.9971 67.78%, 1.0025 74.8%, 1.0031 81.42%, 0.9997 99.87%);
+    --spring-duration: 0.9s;
+    --mask: 30deg;
+}
+
+body {
+    background: #b1cbee;
+    background-image: radial-gradient(hsl(220 10% 70% / 0.5) 1px, transparent 0px);
+    background-size: 30px 30px;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    display: none;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.success { background-color: #2ecc71; }
+.error { background-color: #e74c3c; }
+
+.inventory-form {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h2 { margin-bottom: 20px; color: #2c3e50; font-family: 'Pixelify Sans', sans-serif; }
+
+.input-group { width: 100%; margin-bottom: 25px; }
+
+label { display: block; margin-top: 10px; font-weight: 600; color: #555; font-size: 14px; }
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border 0.3s;
+}
+
+input:focus { outline: none; border-color: #3498db; }
+
+.btn {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 18px;
+    display: inline-flex;
+    padding: 0.4em;
+    border-radius: 0.875em;
+    position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1;
+    transition: transform var(--spring-duration) var(--spring-easing);
+}
+
+.btn span {
+    background: #3a3a3a;
+    background-image: linear-gradient(#434343, #2a2a2a);
+    color: white;
+    padding: 0.8em 1.2em;
+    border-radius: 0.5em;
+    position: relative;
+    display: block;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 0.25em 0.3em -1px;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0em;
+    background-image: conic-gradient(from var(--mask) at 50% 50%, oklch(0.88 0.19 195) 0%, oklch(0.58 0.24 267) 11%, oklch(0.66 0.28 312) 22%, oklch(0.74 0.3 334) 33%, oklch(0.7 0.24 24) 44%, oklch(0.79 0.2 65) 55%, oklch(0.96 0.24 110) 66%, oklch(0.87 0.32 140) 77%, oklch(0.86 0.3 150) 88%, oklch(0.88 0.19 195) 100%);
+    filter: blur(0.5em);
+    z-index: -2;
+    opacity: 0.4;
+    border-radius: 0.75em;
+}
+
+.btn:hover { transform: scale(1.05); }
+.btn:active { transform: scale(0.95); }
+
+.btn.active::before {
+    animation: pulse 2s ease-in-out infinite both;
+    opacity: 0.8;
+}
+
+@property --mask { syntax: "<angle>"; inherits: false; initial-value: 30deg; }
+
+@keyframes pulse {
+    0%, 100% { --mask: 30deg; }
+    70% { --mask: 390deg; }
+}
